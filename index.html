@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Painel da Inovação e do Empreendedorismo | IFSULDEMINAS - Campus Machado
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- BARRA INSTITUCIONAL -->
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <span
+          >Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas
+          Gerais — <strong>Campus Machado</strong></span
+        >
+        <span
+          >DPPI • ELITE — Escritório Local de Inovação Tecnológica e
+          Empreendedorismo</span
+        >
+      </div>
+    </div>
+
+    <!-- CABEÇALHO HERO -->
+    <header class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Ecossistema de Empreendedorismo & Inovação
+        </div>
+        <h1>Painel da Inovação e do Empreendedorismo</h1>
+        <p>
+          Vitrine institucional das iniciativas de Ensino, Pesquisa, Extensão e
+          Desenvolvimento Tecnológico do IFSULDEMINAS – Campus Machado, com
+          registros visuais, parcerias estratégicas e oportunidades de fomento.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="abrirModalCadastro()">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Adicionar Projeto / Fotos
+          </button>
+          <button class="btn btn-outline" onclick="abrirModalGuia()">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Guia Prático Docente
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- INDICADORES (KPIs) -->
+    <section class="container kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Iniciativas Mapeadas</span>
+        <span class="kpi-value" id="kpiTotalProjetos">6</span>
+        <span class="kpi-sub">Ensino, Pesquisa e Extensão</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Áreas Temáticas</span>
+        <span class="kpi-value">5</span>
+        <span class="kpi-sub"
+          >Cafeicultura, Robótica, TI, Alimentos e Gestão</span
+        >
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Registros Fotográficos</span>
+        <span class="kpi-value" id="kpiTotalFotos">14</span>
+        <span class="kpi-sub">Atividades, protótipos e eventos</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Editais Monitorados</span>
+        <span class="kpi-value">4</span>
+        <span class="kpi-sub">Fluxo contínuo via ELITE</span>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO POR ABAS -->
+    <nav class="nav-tabs">
+      <div class="container nav-tabs-inner">
+        <button class="tab-btn active" onclick="trocarAba('vitrine', this)">
+          Vitrine de Projetos & Fotos
+        </button>
+        <button class="tab-btn" onclick="trocarAba('ensino', this)">
+          Mapa de Disciplinas & Práticas
+        </button>
+        <button class="tab-btn" onclick="trocarAba('editais', this)">
+          Editais & Alinhamento ODS
+        </button>
+      </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+      <!-- ABA 1: VITRINE DE PROJETOS -->
+      <section id="aba-vitrine" class="section-block active">
+        <div class="section-header">
+          <div>
+            <h2>Projetos, Protótipos e Atividades Realizadas</h2>
+            <p>
+              Explore as iniciativas por área de atuação, visualize registros
+              fotográficos e conheça os parceiros envolvidos.
+            </p>
+          </div>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label for="buscaInput"
+              >Buscar projeto, palavra-chave ou parceiro</label
+            >
+            <input
+              type="text"
+              id="buscaInput"
+              placeholder="Ex.: Secador de café, Robótica, Campotech, Maker..."
+              oninput="filtrarProjetos()"
+            />
+          </div>
+          <div class="filter-group">
+            <label for="filtroArea">Área Temática</label>
+            <select id="filtroArea" onchange="filtrarProjetos()">
+              <option value="todas">Todas as Áreas</option>
+              <option value="Cafeicultura & Agroindústria">
+                Cafeicultura & Agroindústria
+              </option>
+              <option value="Robótica & Cultura Maker">
+                Robótica & Cultura Maker
+              </option>
+              <option value="Tecnologia da Informação">
+                Tecnologia da Informação
+              </option>
+              <option value="Alimentos & Biotecnologia">
+                Alimentos & Biotecnologia
+              </option>
+              <option value="Gestão & Negócios">Gestão & Negócios</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filtroEixo">Eixo Institucional</label>
+            <select id="filtroEixo" onchange="filtrarProjetos()">
+              <option value="todos">Todos os Eixos</option>
+              <option value="Pesquisa & Inovação">Pesquisa & Inovação</option>
+              <option value="Extensão">Extensão</option>
+              <option value="Ensino">Ensino</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- GRADE DE CARDS -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- ABA 2: MAPA DE DISCIPLINAS -->
+      <section id="aba-ensino" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Mapa de Disciplinas & Ações Pedagógicas</h2>
+            <p>
+              Componentes curriculares e espaços de "aprender fazendo" nos
+              níveis Técnico, Graduação e Pós-Graduação.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Componentes Curriculares Mapeados</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Bacharelado em Sistemas de Informação:</strong>
+                Empreendedorismo e Inovação, Engenharia de Software, Projetos
+                Integradores e Desenvolvimento Web.
+              </li>
+              <li>
+                <strong>Agronomia & Técnico em Agropecuária:</strong> Gestão do
+                Agronegócio, Cafeicultura de Precisão, Pós-Colheita e Tecnologia
+                de Secagem.
+              </li>
+              <li>
+                <strong>Ciência e Tecnologia de Alimentos:</strong>
+                Desenvolvimento de Novos Produtos, Gestão da Qualidade e
+                Agroindústria Sustentável.
+              </li>
+              <li>
+                <strong>Administração & Cursos Técnicos:</strong> Plano de
+                Negócios, Economia Criativa, Projetos Sociais e Liderança
+                Empreendedora.
+              </li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Espaços e Metodologias Ativas</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Feiras Maker e Mostras Tecnológicas:</strong> Exposição
+                de protótipos de robótica educacional, impressão 3D e automação
+                para escolas e comunidade.
+              </li>
+              <li>
+                <strong>Maratonas de Ideias & Hackathons:</strong> Desafios
+                intensivos para resolução de problemas reais da cadeia produtiva
+                do Sul de Minas.
+              </li>
+              <li>
+                <strong>Polo de Inovação & Unidade EMBRAPII:</strong> Conexão
+                direta entre pesquisadores, estudantes bolsistas e empresas
+                parceiras do setor cafeeiro.
+              </li>
+              <li>
+                <strong>Rodas de Conversa com Egressos:</strong> Troca de
+                experiências sobre abertura de startups, propriedade intelectual
+                e captação de fomento.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: EDITAIS E ODS -->
+      <section id="aba-editais" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Monitoramento de Editais (ELITE) & Alinhamento ODS</h2>
+            <p>
+              Oportunidades de fomento acompanhadas pelo Escritório Local de
+              Inovação Tecnológica e Empreendedorismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid" style="margin-bottom: 1.5rem">
+          <div class="info-card">
+            <h3>Fluxo de Editais Acompanhados</h3>
+            <ul class="clean-list">
+              <li>
+                <strong
+                  >FAPEMIG — Apoio a Projetos de Inovação Tecnológica:</strong
+                >
+                Submissão contínua para prototipagem e transferência de
+                tecnologia.
+              </li>
+              <li>
+                <strong
+                  >CNPq / FNDCT — Feiras de Ciências e Mostra
+                  Científica:</strong
+                >
+                Fomento para popularização da ciência, robótica e cultura maker
+                na rede pública.
+              </li>
+              <li>
+                <strong
+                  >Unidade EMBRAPII IFSULDEMINAS (Agroindústria do
+                  Café):</strong
+                >
+                Chamadas em fluxo contínuo para PD&I em parceria com empresas do
+                setor.
+              </li>
+              <li>
+                <strong>Editais Internos NIPE / DPPI IFSULDEMINAS:</strong>
+                Bolsas de iniciação tecnológica, extensão empreendedora e apoio
+                a eventos.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Compromisso com a Agenda 2030 (ONU)</h3>
+            <p
+              style="
+                font-size: 0.9rem;
+                color: var(--text-muted);
+                margin-bottom: 0.9rem;
+              "
+            >
+              As ações mapeadas no Campus Machado articulam formação cidadã,
+              geração de renda e desenvolvimento regional sustentável:
+            </p>
+            <div class="ods-row">
+              <span class="ods-badge ods-4">ODS 4 • Educação de Qualidade</span>
+              <span class="ods-badge ods-8"
+                >ODS 8 • Trabalho Decente e Crescimento Econômico</span
+              >
+              <span class="ods-badge ods-9"
+                >ODS 9 • Indústria, Inovação e Infraestrutura</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>IFSULDEMINAS — Campus Machado</strong><br />
+          Projeto: Mapeamento e Fortalecimento das Ações de Empreendedorismo •
+          DPPI & ELITE
+        </div>
+        <div>
+          Contato institucional:
+          <a href="mailto:elite.machado@ifsuldeminas.edu.br"
+            >elite.machado@ifsuldeminas.edu.br</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL 1: DETALHES DO PROJETO + GALERIA DE FOTOS -->
+    <div
+      class="modal-overlay"
+      id="modalDetalhes"
+      onclick="fecharModalFora(event, 'modalDetalhes')"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <span class="card-area" id="detalheArea">Área</span>
+            <h3 id="detalheTitulo" style="margin-top: 0.25rem">
+              Título do Projeto
+            </h3>
+          </div>
+          <button
+            class="modal-close"
+            onclick="fecharModal('modalDetalhes')"
+            aria-label="Fechar"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Galeria interativa -->
+          <div class="gallery-viewer">
+            <img
+              id="galeriaMainImg"
+              class="gallery-main-img"
+              src=""
+              alt="Foto da atividade"
+            />
+            <div id="galeriaLegenda" class="gallery-caption">
+              Legenda da foto
+            </div>
+            <div id="galeriaThumbs" class="gallery-thumbs"></div>
+          </div>
+
+          <div class="detail-meta-grid">
+            <div class="detail-meta-item">
+              <small>Eixo / Nível</small>
+              <strong id="detalheEixo">-</strong>
+            </div>
+            <div class="detail-meta-item">
+              <small>Coordenação / Unidade</small>
+              <strong id="detalheCoord">-</strong>
+            </div>
+            <div class="detail-meta-item">
+              <small>Empresa / Instituição Parceira</small>
+              <strong id="detalheParceiro">-</strong>
+            </div>
+            <div class="detail-meta-item">
+              <small>Status / Vigência</small>
+              <strong id="detalheStatus">-</strong>
+            </div>
+          </div>
+
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.4rem">
+            Descrição da Iniciativa e Resultados
+          </h4>
+          <p
+            id="detalheDescricao"
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              line-height: 1.65;
+            "
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: CADASTRAR NOVO PROJETO COM FOTOS -->
+    <div
+      class="modal-overlay"
+      id="modalCadastro"
+      onclick="fecharModalFora(event, 'modalCadastro')"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Cadastrar Iniciativa & Galeria de Fotos</h3>
+          <button
+            class="modal-close"
+            onclick="fecharModal('modalCadastro')"
+            aria-label="Fechar"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="formNovoProjeto"
+            class="form-grid"
+            onsubmit="salvarNovoProjeto(event)"
+          >
+            <div class="form-group">
+              <label for="novoTitulo">Título do Projeto / Atividade *</label>
+              <input
+                type="text"
+                id="novoTitulo"
+                required
+                placeholder="Ex.: Oficina de Robótica com Arduino"
+              />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="novaArea">Área Temática *</label>
+                <select id="novaArea" required>
+                  <option value="Cafeicultura & Agroindústria">
+                    Cafeicultura & Agroindústria
+                  </option>
+                  <option value="Robótica & Cultura Maker">
+                    Robótica & Cultura Maker
+                  </option>
+                  <option value="Tecnologia da Informação">
+                    Tecnologia da Informação
+                  </option>
+                  <option value="Alimentos & Biotecnologia">
+                    Alimentos & Biotecnologia
+                  </option>
+                  <option value="Gestão & Negócios">Gestão & Negócios</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="novoEixo">Eixo Institucional *</label>
+                <select id="novoEixo" required>
+                  <option value="Pesquisa & Inovação">
+                    Pesquisa & Inovação
+                  </option>
+                  <option value="Extensão">Extensão</option>
+                  <option value="Ensino">Ensino</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="novoCoord">Coordenador(a) / Responsável *</label>
+                <input
+                  type="text"
+                  id="novoCoord"
+                  required
+                  placeholder="Nome do docente ou setor"
+                />
+              </div>
+              <div class="form-group">
+                <label for="novoParceiro">Parceiro Externo (opcional)</label>
+                <input
+                  type="text"
+                  id="novoParceiro"
+                  placeholder="Ex.: Cooperativa, Escola, Empresa"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="novaDescricao"
+                >Descrição das Atividades Realizadas *</label
+              >
+              <textarea
+                id="novaDescricao"
+                required
+                placeholder="Descreva os objetivos, protótipos desenvolvidos, público atendido e resultados..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="novasFotos"
+                >Selecionar Fotos das Atividades (múltiplas imagens)</label
+              >
+              <input type="file" id="novasFotos" accept="image/*" multiple />
+              <small style="color: var(--text-muted); font-size: 0.78rem">
+                Se nenhuma foto for enviada, será utilizada uma imagem padrão da
+                área selecionada.
+              </small>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: flex-end;
+                gap: 0.6rem;
+                margin-top: 0.5rem;
+              "
+            >
+              <button
+                type="button"
+                class="btn"
+                style="background: #e2e8f0"
+                onclick="fecharModal('modalCadastro')"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                style="background: var(--if-green); color: #fff"
+              >
+                Publicar no Painel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: GUIA PRÁTICO DOCENTE -->
+    <div
+      class="modal-overlay"
+      id="modalGuia"
+      onclick="fecharModalFora(event, 'modalGuia')"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Guia Prático para Inserção do Empreendedorismo</h3>
+          <button
+            class="modal-close"
+            onclick="fecharModal('modalGuia')"
+            aria-label="Fechar"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              margin-bottom: 1rem;
+            "
+          >
+            Material de apoio elaborado no âmbito do projeto para auxiliar
+            docentes do Campus Machado a integrarem práticas empreendedoras em
+            suas ementas:
+          </p>
+          <ul class="clean-list">
+            <li>
+              <strong>1. Aprendizagem Baseada em Problemas (PBL):</strong>
+              Propor desafios reais de produtores rurais, agroindústrias e
+              comércios locais como estudo de caso na disciplina.
+            </li>
+            <li>
+              <strong>2. Prototipagem Rápida e Cultura Maker:</strong> Utilizar
+              os laboratórios de informática, robótica e agroindústria para
+              transformar ideias teóricas em MVPs (Produtos Mínimos Viáveis).
+            </li>
+            <li>
+              <strong>3. Conexão com o ELITE e Editais:</strong> Encaminhar
+              projetos com potencial inovador desenvolvidos em sala de aula para
+              mentoria no ELITE e submissão em editais de fomento.
+            </li>
+            <li>
+              <strong>4. Avaliação por Competências:</strong> Valorizar
+              autonomia, trabalho em equipe, criatividade e capacidade de
+              comunicação (pitch) além das provas tradicionais.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Banco de dados inicial com fotos ilustrativas (SVG embutidos de alta nitidez + exemplos reais do projeto)
+      function criarSvgBanner(titulo, subtitulo, cor1, cor2, iconePath) {
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${cor1}"/>
+              <stop offset="100%" stop-color="${cor2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#g)"/>
+          <circle cx="710" cy="80" r="140" fill="rgba(255,255,255,0.06)"/>
+          <circle cx="110" cy="390" r="170" fill="rgba(255,255,255,0.05)"/>
+          <g transform="translate(352, 115) scale(4)" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            ${iconePath}
+          </g>
+          <text x="400" y="275" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle">${titulo}</text>
+          <text x="400" y="310" fill="rgba(255,255,255,0.85)" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle">${subtitulo}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const iniciativas = [
+        {
+          id: 1,
+          titulo: "Controlador Automatizado para Secadores de Café",
+          area: "Cafeicultura & Agroindústria",
+          eixo: "Pesquisa & Inovação",
+          status: "Concluído / Transferido",
+          coordenacao: "Unidade EMBRAPII IFSULDEMINAS — Agroindústria do Café",
+          parceiro: "HIGHZ VALE Indústria Eletrônica LTDA (Campotech)",
+          resumo:
+            "Sistema de medição sem fio da temperatura diretamente na massa de grãos (alcance de até 90m) com monitoramento contínuo e alarme sonoro para secagem uniforme.",
+          descricao:
+            "Desenvolvido em parceria entre o Polo de Inovação / Unidade EMBRAPII IFSULDEMINAS e a empresa Campotech, o controlador automatizado oferece mais precisão e segurança no processo de pós-colheita do café. O equipamento realiza a leitura sem fio da temperatura diretamente na massa de grãos a até 90 metros de distância, com monitoramento contínuo e alertas sonoros que garantem agilidade, economia energética e preservação da qualidade da bebida.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Controlador Automatizado de Secadores",
+                "Medição sem fio na massa de grãos • Alcance de 90m",
+                "#1b5e20",
+                "#33691e",
+                '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><circle cx="12" cy="14" r="3"/>',
+              ),
+              legenda:
+                "Painel eletrônico do controlador automatizado desenvolvido em parceria com a Campotech.",
+            },
+            {
+              url: criarSvgBanner(
+                "Sensores Térmicos na Massa de Grãos",
+                "Monitoramento contínuo com alarme sonoro",
+                "#2e7d32",
+                "#558b2f",
+                '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>',
+              ),
+              legenda:
+                "Testes de telemetria sem fio e precisão térmica aplicados à secagem uniforme do café.",
+            },
+            {
+              url: criarSvgBanner(
+                "Validação em Agroindústria Cafeeira",
+                "Unidade EMBRAPII IFSULDEMINAS • Sul de Minas",
+                "#3e2723",
+                "#5d4037",
+                '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>',
+              ),
+              legenda:
+                "Validação técnica junto a produtores e agroindústrias parceiras da região de Machado.",
+            },
+          ],
+        },
+        {
+          id: 2,
+          titulo: "Robótica Educacional, Prototipagem e Cultura Maker",
+          area: "Robótica & Cultura Maker",
+          eixo: "Extensão",
+          status: "Em andamento (2026)",
+          coordenacao: "Núcleo de Robótica e Computação • Campus Machado",
+          parceiro: "Escolas Públicas Municipais e Estaduais",
+          resumo:
+            "Oficinas práticas de robótica móvel, programação, impressão 3D e corte a laser integrando estudantes do IFSULDEMINAS e jovens inventores da rede pública.",
+          descricao:
+            "Iniciativa voltada à popularização da ciência, pensamento computacional e cultura maker. Estudantes do Campus Machado atuam na monitoria e desenvolvimento de protótipos de robótica educacional, peças impressas em 3D e projetos eletrônicos apresentados em feiras maker e mostras tecnológicas regionais.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Robótica Educacional & Veículos Autônomos",
+                "Prototipagem com microcontroladores e sensores",
+                "#0d47a1",
+                "#1565c0",
+                '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/>',
+              ),
+              legenda:
+                "Montagem e programação de robôs móveis educativos com sensores ultrassônicos.",
+            },
+            {
+              url: criarSvgBanner(
+                "Impressão 3D & Fabricação Digital",
+                "Modelagem CAD e prototipagem rápida",
+                "#006064",
+                "#00838f",
+                '<polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/><line x1="12" y1="12" x2="20" y2="7.5"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="12" y1="12" x2="4" y2="7.5"/>',
+              ),
+              legenda:
+                "Fabricação de suportes e estruturas personalizadas em impressora 3D no laboratório maker.",
+            },
+            {
+              url: criarSvgBanner(
+                "Feira de Projetos Maker & Mostra Científica",
+                "Apresentação de soluções criadas pelos estudantes",
+                "#1a237e",
+                "#283593",
+                '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+              ),
+              legenda:
+                "Exposição aberta à comunidade escolar com demonstração interativa dos protótipos.",
+            },
+          ],
+        },
+        {
+          id: 3,
+          titulo: "Mapeamento e Fortalecimento do Empreendedorismo",
+          area: "Gestão & Negócios",
+          eixo: "Pesquisa & Inovação",
+          status: "Em execução (2026)",
+          coordenacao:
+            "Profa. Dra. Dayanny Carvalho Lopes Alves • DPPI / ELITE",
+          parceiro: "Coordenações de Curso e Comunidade Interna",
+          resumo:
+            "Diagnóstico institucional das ementas, projetos do SUAP e demandas docentes para criação do Guia Prático e do Painel da Inovação do Campus Machado.",
+          descricao:
+            "Projeto contemplado no Edital de Inovação e Empreendedorismo do IFSULDEMINAS. Envolve o levantamento curricular nos níveis técnico, graduação e pós-graduação, entrevistas com docentes e pesquisadores, elaboração de guia metodológico e consolidação deste painel digital junto ao ELITE.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Diagnóstico Curricular & Docentes",
+                "Entrevistas e mapeamento de ações no Campus",
+                "#1b5e20",
+                "#2e7d32",
+                '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+              ),
+              legenda:
+                "Levantamento presencial junto aos docentes e coordenadores de projetos do Campus Machado.",
+            },
+            {
+              url: criarSvgBanner(
+                "Painel da Inovação & Guia Docente",
+                "Integração entre Ensino, Pesquisa e Extensão",
+                "#004d40",
+                "#00695c",
+                '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
+              ),
+              legenda:
+                "Sistematização dos indicadores e publicação da vitrine digital institucional.",
+            },
+          ],
+        },
+        {
+          id: 4,
+          titulo: "Plataforma Digital de Gestão para Escolas Públicas",
+          area: "Tecnologia da Informação",
+          eixo: "Extensão",
+          status: "Em andamento (2026)",
+          coordenacao:
+            "Bacharelado em Sistemas de Informação • Prática de Extensão",
+          parceiro: "Escola Estadual Iracema Rodrigues (Machado - MG)",
+          resumo:
+            "Desenvolvimento de portal institucional responsivo para divulgação de projetos pedagógicos, eventos escolares e comunicação com a comunidade.",
+          descricao:
+            "Desenvolvido por estudantes de Sistemas de Informação no âmbito da Prática de Extensão, o projeto aplica engenharia de software, design responsivo e boas práticas web para modernizar a presença digital de escolas parceiras no município de Machado.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Desenvolvimento Web Institucional",
+                "HTML5, CSS3, JavaScript e UX Responsivo",
+                "#263238",
+                "#37474f",
+                '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+              ),
+              legenda:
+                "Arquitetura da informação e prototipação das páginas institucionais da escola parceira.",
+            },
+            {
+              url: criarSvgBanner(
+                "Entrega e Capacitação na Escola",
+                "Aproximação entre IFSULDEMINAS e Educação Básica",
+                "#1b5e20",
+                "#388e3c",
+                '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+              ),
+              legenda:
+                "Reuniões de levantamento de requisitos e validação com a equipe gestora escolar.",
+            },
+          ],
+        },
+        {
+          id: 5,
+          titulo: "Aproveitamento Tecnológico de Subprodutos do Café",
+          area: "Alimentos & Biotecnologia",
+          eixo: "Pesquisa & Inovação",
+          status: "Vigente",
+          coordenacao: "Laboratório de Ciência e Tecnologia de Alimentos",
+          parceiro: "Cooperativas Cafeeiras Regionais",
+          resumo:
+            "Desenvolvimento de formulações alimentícias funcionais a partir da casca e polpa do café, agregando valor e reduzindo resíduos agroindustriais.",
+          descricao:
+            "Pesquisa aplicada voltada à bioeconomia circular na cafeicultura. Explora compostos bioativos e fibras presentes nos coprodutos do beneficiamento do café para criação de novos produtos alimentícios com potencial de mercado.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Bioeconomia Circular no Café",
+                "Valorização de casca e polpa do beneficiamento",
+                "#4e342e",
+                "#6d4c41",
+                '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+              ),
+              legenda:
+                "Análises físico-químicas e desenvolvimento de formulações em laboratório de alimentos.",
+            },
+          ],
+        },
+        {
+          id: 6,
+          titulo: "Cafeicultura de Precisão e Monitoramento Climático",
+          area: "Cafeicultura & Agroindústria",
+          eixo: "Ensino",
+          status: "Vigente",
+          coordenacao: "Curso de Agronomia & Técnico em Agropecuária",
+          parceiro: "Fazenda-Escola IFSULDEMINAS Campus Machado",
+          resumo:
+            "Uso de estações agrometeorológicas, geotecnologias e manejo sustentável nas lavouras didáticas do campus para formação prática dos estudantes.",
+          descricao:
+            "Atividade integrada às disciplinas de cafeicultura e agricultura de precisão, permitindo que os alunos analisem dados climáticos, balanço hídrico e produtividade nos talhões experimentais do Campus Machado.",
+          fotos: [
+            {
+              url: criarSvgBanner(
+                "Lavouras Experimentais & Agrotech",
+                "Monitoramento climático e manejo sustentável",
+                "#1b5e20",
+                "#43a047",
+                '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>',
+              ),
+              legenda:
+                "Aulas práticas de campo e coleta de dados nas áreas experimentais de cafeicultura.",
+            },
+          ],
+        },
+      ];
+
+      function renderizarProjetos(lista) {
+        const grid = document.getElementById("projectsGrid");
+        grid.innerHTML = "";
+
+        if (lista.length === 0) {
+          grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align:center; padding: 2.5rem; background:#fff; border-radius:12px; border:1px solid var(--border);">
+            <strong>Nenhum projeto encontrado com os filtros selecionados.</strong>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.3rem;">Tente limpar a busca ou selecionar outra área temática.</p>
+          </div>`;
+          return;
+        }
+
+        lista.forEach((proj) => {
+          const capa =
+            proj.fotos && proj.fotos.length > 0 ? proj.fotos[0].url : "";
+          const qtdFotos = proj.fotos ? proj.fotos.length : 0;
+
+          const card = document.createElement("article");
+          card.className = "project-card";
+          card.innerHTML = `
+          <div class="card-media">
+            <img src="${capa}" alt="${proj.titulo}" />
+            <span class="badge-eixo">${proj.eixo}</span>
+            <span class="badge-photos">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              ${qtdFotos} ${qtdFotos === 1 ? "foto" : "fotos"}
+            </span>
+          </div>
+          <div class="card-body">
+            <span class="card-area">${proj.area}</span>
+            <h3 class="card-title">${proj.titulo}</h3>
+            <p class="card-desc">${proj.resumo}</p>
+            <div class="card-meta">
+              <span><strong>Coordenação:</strong> ${proj.coordenacao}</span>
+              <span><strong>Parceiro:</strong> ${proj.parceiro || "Comunidade Acadêmica"}</span>
+            </div>
+            <div class="card-footer">
+              <button class="btn-card" onclick="abrirDetalhes(${proj.id})">
+                Abrir Galeria de Fotos & Detalhes
+              </button>
+            </div>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function atualizarKPIs() {
+        document.getElementById("kpiTotalProjetos").textContent =
+          iniciativas.length;
+        const totalFotos = iniciativas.reduce(
+          (acc, item) => acc + (item.fotos ? item.fotos.length : 0),
+          0,
+        );
+        document.getElementById("kpiTotalFotos").textContent = totalFotos;
+      }
+
+      function filtrarProjetos() {
+        const termo = document
+          .getElementById("buscaInput")
+          .value.toLowerCase()
+          .trim();
+        const area = document.getElementById("filtroArea").value;
+        const eixo = document.getElementById("filtroEixo").value;
+
+        const filtrados = iniciativas.filter((p) => {
+          const matchTexto =
+            p.titulo.toLowerCase().includes(termo) ||
+            p.resumo.toLowerCase().includes(termo) ||
+            p.coordenacao.toLowerCase().includes(termo) ||
+            (p.parceiro && p.parceiro.toLowerCase().includes(termo));
+          const matchArea = area === "todas" || p.area === area;
+          const matchEixo = eixo === "todos" || p.eixo === eixo;
+          return matchTexto && matchArea && matchEixo;
+        });
+
+        renderizarProjetos(filtrados);
+      }
+
+      function abrirDetalhes(id) {
+        const proj = iniciativas.find((p) => p.id === id);
+        if (!proj) return;
+
+        document.getElementById("detalheArea").textContent = proj.area;
+        document.getElementById("detalheTitulo").textContent = proj.titulo;
+        document.getElementById("detalheEixo").textContent = proj.eixo;
+        document.getElementById("detalheCoord").textContent = proj.coordenacao;
+        document.getElementById("detalheParceiro").textContent =
+          proj.parceiro || "Institucional";
+        document.getElementById("detalheStatus").textContent = proj.status;
+        document.getElementById("detalheDescricao").textContent =
+          proj.descricao;
+
+        const thumbsContainer = document.getElementById("galeriaThumbs");
+        thumbsContainer.innerHTML = "";
+
+        if (proj.fotos && proj.fotos.length > 0) {
+          selecionarFotoGaleria(proj.fotos[0]);
+          proj.fotos.forEach((foto, idx) => {
+            const img = document.createElement("img");
+            img.src = foto.url;
+            img.alt = foto.legenda || `Foto ${idx + 1}`;
+            img.className = "gallery-thumb" + (idx === 0 ? " active" : "");
+            img.onclick = () => {
+              document
+                .querySelectorAll(".gallery-thumb")
+                .forEach((t) => t.classList.remove("active"));
+              img.classList.add("active");
+              selecionarFotoGaleria(foto);
+            };
+            thumbsContainer.appendChild(img);
+          });
+        }
+
+        document.getElementById("modalDetalhes").classList.add("open");
+      }
+
+      function selecionarFotoGaleria(foto) {
+        document.getElementById("galeriaMainImg").src = foto.url;
+        document.getElementById("galeriaLegenda").textContent =
+          foto.legenda || "Registro fotográfico da atividade";
+      }
+
+      function trocarAba(abaId, btn) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document
+          .querySelectorAll(".section-block")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("aba-" + abaId).classList.add("active");
+      }
+
+      function abrirModalCadastro() {
+        document.getElementById("modalCadastro").classList.add("open");
+      }
+
+      function abrirModalGuia() {
+        document.getElementById("modalGuia").classList.add("open");
+      }
+
+      function fecharModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function fecharModalFora(event, id) {
+        if (event.target.id === id) fecharModal(id);
+      }
+
+      function salvarNovoProjeto(event) {
+        event.preventDefault();
+        const titulo = document.getElementById("novoTitulo").value.trim();
+        const area = document.getElementById("novaArea").value;
+        const eixo = document.getElementById("novoEixo").value;
+        const coord = document.getElementById("novoCoord").value.trim();
+        const parceiro =
+          document.getElementById("novoParceiro").value.trim() ||
+          "Comunidade Acadêmica";
+        const descricao = document.getElementById("novaDescricao").value.trim();
+        const inputArquivos = document.getElementById("novasFotos");
+
+        const finalizarCadastro = (fotosArray) => {
+          iniciativas.unshift({
+            id: Date.now(),
+            titulo,
+            area,
+            eixo,
+            status: "Recém-cadastrado",
+            coordenacao: coord,
+            parceiro,
+            resumo:
+              descricao.length > 140
+                ? descricao.slice(0, 137) + "..."
+                : descricao,
+            descricao,
+            fotos: fotosArray,
+          });
+          atualizarKPIs();
+          filtrarProjetos();
+          document.getElementById("formNovoProjeto").reset();
+          fecharModal("modalCadastro");
+        };
+
+        if (inputArquivos.files && inputArquivos.files.length > 0) {
+          const leituras = Array.from(inputArquivos.files).map((file) => {
+            return new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = (e) =>
+                resolve({
+                  url: e.target.result,
+                  legenda: `${titulo} — ${file.name}`,
+                });
+              reader.readAsDataURL(file);
+            });
+          });
+          Promise.all(leituras).then(finalizarCadastro);
+        } else {
+          const fotoPadrao = [
+            {
+              url: criarSvgBanner(
+                titulo.slice(0, 34),
+                area,
+                "#1b5e20",
+                "#2e7d32",
+                '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+              ),
+              legenda: `Registro da iniciativa: ${titulo}`,
+            },
+          ];
+          finalizarCadastro(fotoPadrao);
+        }
+      }
+
+      // Inicialização
+      atualizarKPIs();
+      renderizarProjetos(iniciativas);
+    </script>
+  </body>
+</html>
